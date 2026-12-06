@@ -1,0 +1,17 @@
+name: Manter Supabase Ativo
+
+on:
+  schedule:
+    - cron: '0 9 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar API do Supabase
+        run: |
+          curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: sb_publishable_dCdBMSnIM63NWSzYiTz_PQ_S1WXC3ax" \
+            -H "Authorization: Bearer sb_publishable_dCdBMSnIM63NWSzYiTz_PQ_S1WXC3ax" \
+            "https://supabase.co"
