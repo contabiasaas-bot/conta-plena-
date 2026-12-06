@@ -1,0 +1,6 @@
+{
+  "name": "ContaPlena",
+  "description": "Portal contábil completo para escritórios de contabilidade e empresas clientes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
