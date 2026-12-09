@@ -70,6 +70,9 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
     }
 
     body {
@@ -78,6 +81,12 @@
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       letter-spacing: 0.005em;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
     }
 
     h1, h2, h3 {
@@ -114,6 +123,8 @@
        2. TOP BAR & NAVIGATION
        ========================================================= */
     .top {
+      width: 100%;
+      max-width: 100vw;
       background: linear-gradient(90deg, #080d0a 0%, var(--gr2) 60%, #123724 100%);
       color: var(--ink);
       padding: 13px 26px;
@@ -143,6 +154,7 @@
       font-size: 13.5px;
       color: rgba(238, 244, 239, 0.9);
       min-width: 0;
+      max-width: 100%;
     }
 
     .top-user {
@@ -152,12 +164,15 @@
     }
 
     .nav-shell {
+      width: 100%;
+      max-width: 100vw;
       border-bottom: 1px solid var(--ln);
       background: rgba(14, 21, 17, 0.72);
     }
 
     .nav-inner {
-      max-width: 1320px;
+      width: 100%;
+      max-width: min(1320px, 100vw);
       margin: 0 auto;
       padding: 0 26px;
     }
@@ -166,9 +181,11 @@
        3. PAGE CONTAINER & LAYOUT HELPERS
        ========================================================= */
     .pg {
-      max-width: 1320px;
+      width: 100%;
+      max-width: min(1320px, 100vw);
       margin: 0 auto;
       padding: 24px 26px 48px;
+      min-width: 0;
     }
 
     .pg-head {
@@ -178,6 +195,8 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .mt {
@@ -192,6 +211,8 @@
       flex-wrap: wrap;
       align-items: flex-end;
       margin: 12px 0;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .form-cli {
@@ -224,6 +245,8 @@
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       margin: 14px 0;
+      width: 100%;
+      max-width: 100%;
     }
 
     .kpi-card {
@@ -234,6 +257,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
     }
 
     .kpi-label {
@@ -344,7 +368,8 @@
     input[type="file"] {
       font: 13px 'Figtree', sans-serif;
       color: var(--mut);
-      max-width: 240px;
+      max-width: 100%;
+      min-width: 0;
     }
 
     input[type="checkbox"] {
@@ -400,11 +425,15 @@
        5. CARDS, TABS, ALERTS & SEMANTIC STATUSES
        ========================================================= */
     .c {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: var(--sf);
       border: 1px solid var(--ln);
       border-radius: var(--radius);
       padding: 18px 20px;
       margin: 14px 0;
+      overflow-wrap: break-word;
     }
 
     .c-title {
@@ -421,10 +450,13 @@
       gap: 6px;
       margin: 0;
       padding: 6px 0;
+      max-width: 100%;
       overflow: visible;
     }
 
     .tabs-bar {
+      width: 100%;
+      max-width: 100%;
       border-bottom: 1px solid var(--ln);
       margin: 12px 0 18px;
       padding-bottom: 6px;
@@ -479,6 +511,8 @@
       border: 1px solid rgba(169, 255, 0, 0.28);
       background: var(--lime-soft);
       font-size: 13.5px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .al.er {
@@ -513,7 +547,13 @@
        6. DATA TABLES
        ========================================================= */
     .tbl-wrap {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
       background: var(--sf);
       border: 1px solid var(--ln);
       border-radius: var(--radius);
@@ -522,6 +562,7 @@
 
     table {
       width: 100%;
+      min-width: 100%;
       border-collapse: collapse;
       font-size: 13.5px;
     }
@@ -583,11 +624,23 @@
       white-space: nowrap;
     }
 
+    .td-actions .b {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
     .act-cell,
     th.act-h {
       text-align: right;
       white-space: nowrap;
       width: 1%;
+      padding-right: 14px;
+    }
+
+    #admlog {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     /* =========================================================
@@ -597,7 +650,8 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 6px;
-      max-width: 820px;
+      width: 100%;
+      max-width: min(820px, 100%);
       margin: 12px 0;
     }
 
@@ -890,6 +944,272 @@
       background: rgba(24, 86, 54, 0.35);
     }
 
+    /* Reforma Tributária 2027 */
+    .ref-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .ref-col {
+      background: var(--sf2);
+      border: 1px solid var(--ln);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ref-col.accent {
+      border-color: rgba(169, 255, 0, 0.36);
+      background: linear-gradient(180deg, rgba(169, 255, 0, 0.045) 0%, var(--sf2) 100%);
+    }
+
+    .ref-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--ln);
+      padding-bottom: 8px;
+    }
+
+    .ref-col-tag {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mut);
+      letter-spacing: 0.03em;
+    }
+
+    .ref-col.accent .ref-col-tag {
+      color: var(--lime);
+    }
+
+    .ref-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--mut);
+    }
+
+    .ref-line strong,
+    .ref-line .ref-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ref-line.total {
+      border-top: 1px solid var(--ln);
+      padding-top: 9px;
+      margin-top: 2px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ref-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #18231d;
+      overflow: hidden;
+    }
+
+    .ref-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: #4e6b5b;
+      transition: width 0.25s var(--ease);
+    }
+
+    .ref-bar-fill.lime {
+      background: linear-gradient(90deg, #5ec940 0%, var(--lime) 100%);
+    }
+
+    .ref-bar-fill.warn {
+      background: linear-gradient(90deg, #d9822b 0%, var(--rd) 100%);
+    }
+
+    .ref-chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ref-chk-item {
+      background: var(--sf2);
+      border: 1px solid var(--ln);
+      border-left: 3px solid var(--mut);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .ref-chk-item[data-st="validado"] {
+      border-left-color: var(--lime);
+    }
+
+    .ref-chk-item[data-st="divergente"] {
+      border-left-color: var(--rd);
+    }
+
+    .ref-chk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ref-chk-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .ref-chk-desc {
+      font-size: 12.5px;
+      color: var(--mut);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .ref-seg {
+      display: inline-flex;
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    .ref-seg button {
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--ln);
+      color: var(--mut);
+      font: 600 12px/1.2 'Figtree', sans-serif;
+      padding: 7px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .ref-seg button:last-child {
+      border-right: 0;
+    }
+
+    .ref-seg button:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .ref-seg button.on-pendente {
+      background: rgba(140, 154, 144, 0.18);
+      color: var(--ink);
+    }
+
+    .ref-seg button.on-validado {
+      background: rgba(169, 255, 0, 0.16);
+      color: var(--lime);
+    }
+
+    .ref-seg button.on-divergente {
+      background: rgba(240, 113, 93, 0.2);
+      color: #ffbeb3;
+    }
+
+    .ref-ai-box {
+      width: 100%;
+      min-height: 185px;
+      font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    @media (max-width: 780px) {
+      .ref-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ref-col {
+        padding: 13px 12px;
+      }
+      .ref-seg {
+        width: 100%;
+      }
+      .ref-seg button {
+        flex: 1 1 0;
+        padding: 7px 6px;
+        font-size: 11.5px;
+      }
+    }
+
+    .mei-nfse-box {
+      border-color: rgba(169, 255, 0, 0.28);
+      background: linear-gradient(180deg, rgba(169, 255, 0, 0.04) 0%, var(--sf) 100%);
+    }
+
+    .mei-nfse-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mei-tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      margin-left: 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      background: var(--lime-soft);
+      color: var(--lime);
+      border: 1px solid rgba(169, 255, 0, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #cp-mei-nfse-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(5, 9, 7, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #cp-mei-nfse-backdrop.open {
+      display: flex;
+    }
+
     @media (max-width: 680px) {
       .cp-xml-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -898,10 +1218,13 @@
        9. LOGIN SPLIT & RECOVERY BOX
        ========================================================= */
     .login-split {
+      width: 100%;
+      max-width: 100vw;
       min-height: 100vh;
       display: grid;
       grid-template-columns: minmax(340px, 490px) 1fr;
       background: #090e0b;
+      overflow-x: hidden;
     }
 
     .login-left {
@@ -987,6 +1310,7 @@
     }
 
     .box {
+      width: calc(100% - 32px);
       max-width: 400px;
       margin: 12vh auto;
       display: flex;
@@ -1002,6 +1326,150 @@
       .login-split { grid-template-columns: 1fr; }
       .login-right { display: none; }
       .top, .pg, .nav-inner { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 22px; }
+      h2 { font-size: 19px; }
+
+      .top {
+        padding: 10px 12px;
+        gap: 8px 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-size: 18px;
+        gap: 8px;
+      }
+
+      .top-right {
+        gap: 8px;
+        font-size: 12.5px;
+        max-width: 100%;
+      }
+
+      .top-user {
+        max-width: 46vw;
+      }
+
+      .nav-inner {
+        padding: 0 12px;
+      }
+
+      .pg {
+        padding: 16px 12px 36px;
+      }
+
+      .c {
+        padding: 14px 12px;
+      }
+
+      .tabs {
+        gap: 4px;
+        padding: 6px 0;
+      }
+
+      .tabs button {
+        padding: 7px 10px;
+        font-size: 12.5px;
+        max-width: 100%;
+      }
+
+      .tabs-sep {
+        display: none;
+      }
+
+      .tabs-group-label {
+        flex-basis: 100%;
+        padding: 4px 2px 0;
+      }
+
+      .b, a.b, label.b, button.b {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .top .b,
+      .td-actions .b {
+        white-space: nowrap;
+      }
+
+      .row {
+        gap: 10px;
+      }
+
+      .row > label:not(.b):not(.row-check) {
+        flex: 1 1 100%;
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .row input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+      .row select,
+      .row textarea {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .form-cli {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 10px;
+      }
+
+      .kpi-card {
+        padding: 12px 14px;
+      }
+
+      .kpi-val {
+        font-size: 17px;
+      }
+
+      .tbl-wrap table {
+        font-size: 12.5px;
+      }
+
+      .tbl-wrap th,
+      .tbl-wrap td {
+        padding: 8px 10px;
+      }
+
+      .cal-grid {
+        gap: 3px;
+      }
+
+      .cal-day {
+        padding: 4px;
+        min-height: 44px;
+        font-size: 11px;
+      }
+
+      .login-left {
+        padding: 20px 14px;
+      }
+
+      .login-card {
+        padding: 24px 16px;
+      }
+
+      #cp-modal-backdrop,
+      #cp-xml-backdrop,
+      #cp-terms-backdrop,
+      #cp-mei-nfse-backdrop {
+        padding: 12px !important;
+      }
+
+      .cp-modal,
+      .cp-xml-modal {
+        padding: 16px;
+        max-width: 100%;
+      }
     }
   </style>
 </head>
@@ -1020,9 +1488,9 @@
     </div>
   </div>
 
-  <div id="cp-terms-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-terms-title" style="position:fixed;inset:0;z-index:9999;background:rgba(5,9,7,0.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;">
+  <div id="cp-terms-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-terms-title" onclick="if(event.target===this)closeTermsModal()" style="position:fixed;inset:0;z-index:9999;background:rgba(5,9,7,0.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;">
     <div class="cp-modal" style="max-width:680px;max-height:85vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px;">
-      <h3 id="cp-terms-title" style="font-size:20px">Criação de Conta, Termos de Uso e LGPD</h3>
+      <h3 id="cp-terms-title" style="font-size:20px">Termos de Uso e Política de Privacidade (LGPD)</h3>
       <div style="background:var(--sf2);border:1px solid var(--ln);padding:12px 14px;border-radius:8px;font-size:13px;color:var(--lime);line-height:1.5;">
         <strong>Como criar conta / Contratação:</strong> O acesso ao ContaPlena é provisionado para escritórios de contabilidade e empresas clientes. Para solicitar a criação de sua conta ou contratação do SaaS, entre em contato com o suporte técnico ou com o administrador do seu escritório.
       </div>
@@ -1053,7 +1521,7 @@
 6.1. Fica eleito o foro da comarca de Cachoeirinha/RS para dirimir quaisquer dúvidas ou controvérsias oriundas destes Termos de Uso.
       </div>
       <div style="display:flex;justify-content:flex-end;margin-top:8px">
-        <button class="b s" type="button" onclick="document.getElementById('cp-terms-backdrop').style.display='none'">Fechar / Entendi</button>
+        <button class="b s" type="button" onclick="closeTermsModal()">Fechar / Entendi</button>
       </div>
     </div>
   </div>
@@ -1108,6 +1576,36 @@
     </div>
   </div>
 
+  <div id="cp-mei-nfse-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-mei-nfse-title" onclick="if(event.target===this)closeMeiNfseModal()">
+    <div class="cp-modal" style="max-width:560px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div>
+          <h3 id="cp-mei-nfse-title" style="font-size:19px">Solicitar Nota Fiscal (NFS-e)</h3>
+          <p id="cp-mei-nfse-sub" class="mt" style="margin:3px 0 0;font-size:12.5px">Preencha os dados do tomador e do serviço para o escritório emitir sua NFS-e.</p>
+        </div>
+        <button type="button" class="b o s" onclick="closeMeiNfseModal()" aria-label="Fechar">Fechar</button>
+      </div>
+      <form id="cp-mei-nfse-form" onsubmit="event.preventDefault();submitMeiNfseModal()" style="display:flex;flex-direction:column;gap:12px;">
+        <label>CPF ou CNPJ do Tomador (Quem contratou o serviço) *
+          <input id="mei_nf_doc" type="text" required placeholder="000.000.000-00 ou 00.000.000/0001-00" autocomplete="off">
+        </label>
+        <label>Nome / Razão Social do Tomador *
+          <input id="mei_nf_nome" type="text" required placeholder="Ex: João da Silva ou Empresa Contratante Ltda" maxlength="160">
+        </label>
+        <label>Descrição do Serviço Prestado *
+          <textarea id="mei_nf_desc" rows="3" required placeholder="Ex: Serviços de limpeza / manutenção"></textarea>
+        </label>
+        <label>Valor do Serviço (R$) *
+          <input id="mei_nf_val" type="text" inputmode="decimal" required placeholder="Ex: 350,00" style="max-width:220px">
+        </label>
+        <div class="row" style="justify-content:flex-end;margin:6px 0 0">
+          <button type="button" class="b o s" onclick="closeMeiNfseModal()">Cancelar</button>
+          <button id="mei_nf_submit" type="submit" class="b s">Enviar solicitação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Dependências -->
   <script src="config.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -1123,6 +1621,71 @@
     const TERMS_VERSION = CP_CFG.termsVersion || '1.0';
     const HAS_CFG = /^https?:\/\/.+/.test(SUPABASE_URL) && !!SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('COLE_AQUI');
     const SB = HAS_CFG ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    function getRenderUrl() {
+      let raw = (typeof window !== 'undefined' && window.APP_CONFIG && window.APP_CONFIG.renderUrl)
+        || (typeof APP_CONFIG !== 'undefined' && APP_CONFIG && APP_CONFIG.renderUrl)
+        || '';
+      if (!raw && typeof window !== 'undefined') {
+        try {
+          if (window.parent && window.parent !== window && window.parent.APP_CONFIG && window.parent.APP_CONFIG.renderUrl) {
+            raw = window.parent.APP_CONFIG.renderUrl;
+          }
+        } catch (_) {
+          // ignore cross-origin parent access
+        }
+      }
+      if (!raw && CP_CFG.renderUrl) raw = CP_CFG.renderUrl;
+      raw = String(raw || '').trim().replace(/\/+$/, '');
+      if (!raw || raw.includes('COLE_AQUI') || !/^https?:\/\/.+/i.test(raw)) return '';
+      return raw;
+    }
+
+    function renderApiUrl(path) {
+      const base = getRenderUrl();
+      if (!base) return '';
+      const cleanPath = String(path || '').startsWith('/') ? String(path) : '/' + String(path || '');
+      return base + cleanPath;
+    }
+
+    async function renderBackendFetch(path, body = {}, options = {}) {
+      const url = renderApiUrl(path);
+      if (!url) {
+        throw new Error('Endereço do servidor Render não configurado em window.APP_CONFIG.renderUrl (config.js).');
+      }
+      const session = SB ? (await SB.auth.getSession()).data?.session : null;
+      const token = session?.access_token;
+      if (!token) {
+        throw new Error('Sessão expirada. Faça login novamente para consultar a Receita/SEFAZ.');
+      }
+      const method = (options.method || 'POST').toUpperCase();
+      const fetchOpts = {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+          ...(options.headers || {})
+        }
+      };
+      if (method !== 'GET' && method !== 'HEAD') {
+        fetchOpts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, fetchOpts);
+      const raw = await res.text();
+      let data = {};
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        if (raw.trim().startsWith('<')) {
+          throw new Error('O servidor de Certificado A1 (window.APP_CONFIG.renderUrl) retornou HTML em vez de JSON. Verifique se o backend está online.');
+        }
+        throw new Error(raw || `Erro HTTP (${res.status}) ao consultar servidor.`);
+      }
+      if (!res.ok || data?.error) {
+        throw new Error(data?.error || `Erro HTTP (${res.status}) ao consultar Receita/SEFAZ.`);
+      }
+      return data;
+    }
 
     /* =========================================================
        2. ESTADO GLOBAL DA APLICAÇÃO
@@ -1281,6 +1844,20 @@
       if (el) el.style.display = 'flex';
     }
 
+    function closeTermsModal() {
+      const el = document.getElementById('cp-terms-backdrop');
+      if (el) el.style.display = 'none';
+    }
+
+    document.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') {
+        const el = document.getElementById('cp-terms-backdrop');
+        if (el && el.style.display === 'flex') closeTermsModal();
+        const meiEl = document.getElementById('cp-mei-nfse-backdrop');
+        if (meiEl && meiEl.classList.contains('open')) closeMeiNfseModal();
+      }
+    });
+
     function okC(c) {
       c = String(c || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
       if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c) || /^(.)\1+$/.test(c)) return false;
@@ -1321,6 +1898,7 @@
       V.ffMod = 'all';
       V.ffKind = 'all';
       FF_DATA = null;
+      REF27_STATE = null;
       PC_EDIT = null;
     }
 
@@ -1340,11 +1918,21 @@
       if (U && U.app_metadata?.role !== 'platform_admin') {
         const { data } = await SB.from('profiles').select('*,offices(name,active)').eq('id', U.id).maybeSingle();
         P = data;
-        const { data: cu } = await SB.from('client_users').select('*,clients(id,name,cnpj)').eq('user_id', U.id).limit(1).maybeSingle();
+        const { data: cu } = await SB.from('client_users').select('*,clients(id,name,cnpj,regime,phone)').eq('user_id', U.id).limit(1).maybeSingle();
         if (cu) {
           CP_LINK = cu;
           V.cid = cu.client_id;
           V.cn = cu.clients?.name || 'Minha Empresa';
+          if (cu.clients) {
+            CL[cu.client_id] = cu.clients;
+          } else {
+            const { data: cRow } = await SB.from('clients').select('id,name,cnpj,regime,phone').eq('id', cu.client_id).maybeSingle();
+            if (cRow) {
+              CP_LINK.clients = cRow;
+              CL[cu.client_id] = cRow;
+              V.cn = cRow.name || V.cn;
+            }
+          }
           if (!P) {
             const { data: off } = await SB.from('offices').select('id,name,active').eq('id', cu.office_id).maybeSingle();
             P = { id: U.id, office_id: cu.office_id, name: U.email, role: 'client', offices: off };
@@ -1371,11 +1959,13 @@
       </header>`;
 
     function navbar() {
-      const on = V.cfg ? 'cfg' : V.fin ? 'fin' : V.obr ? 'obr' : V.cert ? 'cert' : 'cli';
+      const on = V.cfg ? 'cfg' : V.fin ? 'fin' : V.obr ? 'obr' : V.cert ? 'cert' : V.mei ? 'mei' : 'cli';
+      const badge = MEI_NFSE_PENDING > 0 ? `<span class="mei-tab-badge">${MEI_NFSE_PENDING}</span>` : '';
       const items = [
         ['cli', 'Clientes'],
         ['obr', 'Obrigações e calendário'],
-        ['cert', 'Certificados digitais']
+        ['cert', 'Certificados digitais'],
+        ['mei', `Solicitações NFS-e (MEI)${badge}`]
       ];
       if (P.role !== 'assistente') items.push(['fin', 'Honorários']);
       items.push(['cfg', 'Configurações']);
@@ -1385,7 +1975,7 @@
     }
 
     function goSec(k) {
-      V.cfg = V.fin = V.obr = V.cert = 0;
+      V.cfg = V.fin = V.obr = V.cert = V.mei = 0;
       V.cid = null;
       resetClientTransient();
       if (k !== 'cli') V[k] = 1;
@@ -1420,7 +2010,7 @@
                 </div>
                 <button class="b" type="submit" style="width:100%;padding:11px 16px;margin-top:4px">Entrar</button>
                 <div style="text-align:center;margin-top:4px">
-                  <a class="lk" href="#" onclick="event.preventDefault();openTermsModal();" style="font-size:12.5px;font-weight:400;cursor:pointer">Criar conta / Termos de Uso</a>
+                  <button type="button" class="lk" onclick="openTermsModal()" style="font-size:12.5px;font-weight:400">Criar conta / Termos de Uso</button>
                 </div>
               </form>
             </div>
@@ -1467,11 +2057,13 @@
       }
       if (CP_LINK) return topbar(V.cn + ' · ' + (P.offices?.name || '')) + `<div class="pg">${await clientPortalView(true)}</div>`;
 
+      await meiRefreshPendingCount();
       return topbar(P.offices.name) + navbar() + `<main class="pg">${
         V.cfg ? await cfgIA0()
         : V.fin ? await finPg()
         : V.obr ? await obrPg()
         : V.cert ? await certPg()
+        : V.mei ? await meiQueuePg()
         : V.cid ? await cview()
         : await cli()
       }</main>`;
@@ -1519,7 +2111,7 @@
               <li>O escritório pode solicitar a exportação e a exclusão dos dados.</li>
               <li>Tudo o que é realizado com o seu login é de responsabilidade do escritório: proteja sua senha.</li>
             </ul>
-            <p style="margin-bottom:0"><a class="lk" href="#" onclick="event.preventDefault();openTermsModal();" style="cursor:pointer">Ler os termos completos</a></p>
+            <p style="margin-bottom:0"><button type="button" class="lk" onclick="openTermsModal()">Ler os termos completos</button></p>
           </div>
           <label class="row-check"><input type="checkbox" id="tk"> Li e aceito os Termos de Uso e a Política de Privacidade (versão ${E(TERMS_VERSION)}).</label>
           <div class="row">
@@ -1685,7 +2277,7 @@
               ? `<div class="td-stack">${x.email ? `<span class="nw">${E(x.email)}</span>` : ''}${x.phone ? `<span class="td-sub">${E(x.phone)}</span>` : ''}</div>`
               : '<span class="mt">—</span>';
             return [
-              `<button type="button" class="lk" style="text-align:left;min-width:210px" onclick="openClient('${x.id}')">${E(x.name)}</button>`,
+              `<button type="button" class="lk" style="text-align:left;min-width:150px" onclick="openClient('${x.id}')">${E(x.name)}</button>`,
               `<span class="mono nw">${mkC(x.cnpj)}</span>`,
               `<span class="nw">${E(x.kind)}</span>`,
               `<span class="nw">${E(x.regime)}</span>`,
@@ -1754,7 +2346,7 @@
     }
 
     const CLIENT_SUBTABS = ['Meu Fisco', 'Documentos & CNDs', 'DP & RH', 'Solicitações'];
-    const OFFICE_TABS = ['Lançamentos', 'Plano de contas', 'Conciliação bancária', 'Notas fiscais', 'Fechamento fiscal', 'Retiradas de sócios', 'Assistente IA', 'Relatórios', 'Auditoria'];
+    const OFFICE_TABS = ['Lançamentos', 'Plano de contas', 'Conciliação bancária', 'Notas fiscais', 'Fechamento fiscal', 'Reforma 2027', 'Retiradas de sócios', 'Assistente IA', 'Relatórios', 'Auditoria'];
 
     async function cview() {
       const renderTab = t => `<button class="${t === V.tab ? 'on' : ''}" onclick="V.tab='${t}';R()">${t}</button>`;
@@ -1781,6 +2373,7 @@
           'Conciliação bancária': ban,
           'Notas fiscais': nfe,
           'Fechamento fiscal': fechamentoFiscal,
+          'Reforma 2027': reforma2027,
           'Retiradas de sócios': ret,
           'Assistente IA': asst,
           'Relatórios': rel,
@@ -1794,9 +2387,11 @@
 
     async function clientPortalView(isClientUser) {
       V.ctab = V.ctab || 'Meu Fisco';
+      const meiBox = isActiveClientMei() ? await renderMeiNfsePortalBox() : '';
       return `
         <h1>Portal da Empresa — ${E(V.cn)}</h1>
         <p class="mt">Acesso exclusivo da sua empresa em comunicação direta com o escritório <strong>${E(P.offices?.name || '')}</strong>.</p>
+        ${meiBox}
         <div class="tabs-bar">
           <div class="tabs">${CLIENT_SUBTABS.map(t => `<button class="${t === V.ctab ? 'on' : ''}" onclick="V.ctab='${t}';R()">${t}</button>`).join('')}</div>
         </div>` + await ({
@@ -2078,6 +2673,9 @@
       const { data: tks, error } = await SB.from('client_tickets').select('*').eq('client_id', V.cid).order('created_at', { ascending: false });
       if (error) return `<div class="al er">Tabela <code>client_tickets</code> não encontrada ou sem permissão. Rode o SQL da base no Supabase.</div>`;
 
+      const regularTks = (tks || []).filter(x => !meiIsTicketRow(x));
+      const meiPreviewBox = (!isClientUser && isActiveClientMei()) ? await renderMeiNfsePortalBox() : '';
+
       const newBox = isClientUser ? `
         <div class="c">
           <h3>Abrir nova solicitação para o contador</h3>
@@ -2097,9 +2695,9 @@
           </div>
         </div>` : '';
 
-      return newBox + tbl(
+      return meiPreviewBox + newBox + tbl(
         ['Assunto', 'Categoria', 'Mensagem', 'Resposta do escritório', 'Status', 'Ação'],
-        (tks || []).map(x => {
+        regularTks.map(x => {
           const stCls = x.status === 'concluido' ? 'st-ok' : x.status === 'em_andamento' ? 'st-wn' : 'st-er';
           const delBtn = `<button class="b r s" onclick="delTicket('${x.id}')">Excluir</button>`;
           const act = !isClientUser
@@ -3078,7 +3676,7 @@
           <label class="b o">Importar PDF da nota (DANFE)<input type="file" multiple accept=".pdf" hidden onchange="impPdf(this.files);this.value=''"></label>
           <button class="b o" onclick="lanTodas()">Lançar todas as pendentes</button>
           ${hasEngine 
-            ? `<button class="b o" onclick="syncFromSefaz()">Baixar da Receita/SEFAZ</button>`
+            ? `<button class="b o" onclick="syncFromSefaz(this)">Baixar da Receita/SEFAZ</button>`
             : `<button class="b o" onclick="toast('A busca automática na Receita/SEFAZ exige Certificado A1 (.pfx) ou Token Focus NFe configurado na aba Certificados digitais.','info')">Baixar da Receita/SEFAZ</button>`
           }
           <span id="xst" class="mt"></span>
@@ -3124,31 +3722,50 @@
         )}`;
     }
 
-    async function syncFromSefaz() {
-      const btn = event.target;
-      btn.disabled = true;
-      const oldText = btn.innerText;
-      btn.innerText = 'Buscando NF-e e NFS-e...';
+    async function syncFromSefaz(btnEl) {
+      const btn = btnEl || (typeof event !== 'undefined' && (event.currentTarget || event.target)) || null;
+      const oldText = btn ? btn.innerText : 'Baixar da Receita/SEFAZ';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Buscando NF-e e NFS-e...';
+      }
       const st = document.getElementById('xst');
-      if (st) st.innerText = 'Consultando Supabase Edge Function (buscar-notas)...';
+      const renderUrl = getRenderUrl();
 
       try {
-        const { data, error } = await SB.functions.invoke('buscar-notas', {
-          body: { cliente_id: V.cid }
-        });
-        if (error) throw error;
+        let data = null;
+
+        if (renderUrl) {
+          if (st) st.innerText = 'Consultando servidor de Certificado A1 / SEFAZ...';
+          data = await renderBackendFetch('/api/sync-notes', {
+            client_id: V.cid,
+            cliente_id: V.cid
+          });
+        } else {
+          if (st) st.innerText = 'Consultando Supabase Edge Function (buscar-notas)...';
+          const { data: fnData, error } = await SB.functions.invoke('buscar-notas', {
+            body: { cliente_id: V.cid }
+          });
+          if (error) throw error;
+          if (fnData?.error) throw new Error(fnData.error);
+          data = fnData;
+        }
 
         if (st) st.innerText = '';
-        btn.disabled = false;
-        btn.innerText = oldText;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = oldText;
+        }
 
         const msg = data && data.message ? data.message : `Busca concluída: ${data?.nfCount || 0} NF-e e ${data?.nfsCount || 0} NFS-e importadas!`;
-        toast(msg, 'success');
+        toast(msg, 'ok');
         R();
       } catch (e) {
         if (st) st.innerText = '';
-        btn.disabled = false;
-        btn.innerText = oldText;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = oldText;
+        }
         err(e.message || e);
       }
     }
@@ -4539,6 +5156,798 @@
     }
 
     /* =========================================================
+       12B. REFORMA TRIBUTÁRIA 2027 (SIMULADOR, SIMPLES & CHECKLIST)
+       ========================================================= */
+    let REF27_STATE = null;
+
+    const REF27_ENQ = {
+      padrao: { label: 'Padrão (100%)', desc: 'Sem redução de alíquota', factor: 1.0, redLabel: '0%' },
+      reg:    { label: 'Profissão Regulamentada (-30%)', desc: 'Redução de 30% na alíquota base', factor: 0.7, redLabel: '−30%' },
+      saude:  { label: 'Saúde / Educação / Agro (-60%)', desc: 'Redução de 60% na alíquota base', factor: 0.4, redLabel: '−60%' },
+      cesta:  { label: 'Cesta Básica (0%)', desc: 'Alíquota zero na saída (mantém créditos)', factor: 0.0, redLabel: '−100%' }
+    };
+
+    const REF27_ANEXOS = {
+      personalizado: { label: 'Personalizado (editar manualmente)', das: null, cbsPart: null },
+      I:   { label: 'Anexo I — Comércio (ref. ~9,5% DAS / ~4,4% trib. consumo)', das: 9.5, cbsPart: 4.4 },
+      II:  { label: 'Anexo II — Indústria (ref. ~10,5% DAS / ~4,7% trib. consumo)', das: 10.5, cbsPart: 4.7 },
+      III: { label: 'Anexo III — Serviços (ref. ~11,2% DAS / ~4,8% trib. consumo)', das: 11.2, cbsPart: 4.8 },
+      IV:  { label: 'Anexo IV — Serviços s/ CPP (ref. ~9,0% DAS / ~4,6% trib. consumo)', das: 9.0, cbsPart: 4.6 },
+      V:   { label: 'Anexo V — Serviços Intelectuais (ref. ~15,5% DAS / ~4,9% trib. consumo)', das: 15.5, cbsPart: 4.9 }
+    };
+
+    const REF27_CHECKLIST_DEF = [
+      {
+        id: 'cadastro',
+        title: 'Cadastro Fiscal (NCM / CST / cClassTrib)',
+        desc: 'Revisão do cadastro de produtos e serviços com NCM/NBS corretos, novos códigos CST e cClassTrib compatíveis com o redutor (100%, −30%, −60% ou 0%).'
+      },
+      {
+        id: 'emissao',
+        title: 'Emissão NF-e / NFS-e (Destaque CBS/IBS 0,1%)',
+        desc: 'Adequação do emissor/ERP às notas técnicas vigentes para destacar CBS e IBS de transição (0,1%) nos documentos fiscais eletrônicos sem rejeição.'
+      },
+      {
+        id: 'fornecedores',
+        title: 'Trava de Crédito de Fornecedores (RAD / Split Payment)',
+        desc: 'Mapeamento de fornecedores (Simples vs. regime regular), impacto do pagamento efetivo para apropriação de crédito (Split Payment) e conferência do RAD.'
+      },
+      {
+        id: 'apuracao',
+        title: 'Batimento da Apuração Assistida da Receita',
+        desc: 'Conciliação mensal dos XMLs emitidos e recebidos com a apuração pré-preenchida da Receita Federal / Comitê Gestor e validação de saldos credores.'
+      }
+    ];
+
+    const ref27StoreKey = cid => 'cp_ref27_' + String(cid || 'default');
+    const ref27Num = v => Math.max(0, pn(String(v ?? '').replace(/%/g, '')));
+    const ref27FmtNum = (v, dec = 2) => (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const ref27FmtPct = (v, signed = false) => {
+      const n = +v || 0;
+      const sign = signed && n > 0.0001 ? '+' : signed && n < -0.0001 ? '−' : '';
+      return sign + Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+    };
+
+    function ref27DefaultChecks() {
+      const out = {};
+      REF27_CHECKLIST_DEF.forEach(item => { out[item.id] = { status: 'pendente', note: '' }; });
+      return out;
+    }
+
+    function ref27LoadStore(cid) {
+      try {
+        const raw = localStorage.getItem(ref27StoreKey(cid));
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function ref27SaveStore(st) {
+      if (!st || !st.cid) return;
+      try {
+        localStorage.setItem(ref27StoreKey(st.cid), JSON.stringify({
+          from: st.from,
+          to: st.to,
+          fat: st.fat,
+          desp: st.desp,
+          manualEdited: !!st.manualEdited,
+          regime26: st.regime26,
+          realCred: !!st.realCred,
+          enq: st.enq,
+          cbsBase: st.cbsBase,
+          anexo: st.anexo,
+          dasAliq: st.dasAliq,
+          dasCbsPart: st.dasCbsPart,
+          pctB2B: st.pctB2B,
+          checks: st.checks,
+          aiText: st.aiText || '',
+          aiAt: st.aiAt || ''
+        }));
+      } catch (_) {
+        // ignore storage quota errors
+      }
+    }
+
+    async function ref27PullDre(from, to) {
+      if (!SB || !V.cid) return { fat: 0, desp: 0, count: 0, error: null };
+      const { data, error } = await SB.rpc('dre', { p_client: V.cid, p_from: from, p_to: to });
+      if (error) return { fat: 0, desp: 0, count: 0, error: error.message || 'Erro ao consultar DRE.' };
+      const rows = data || [];
+      let fat = 0, desp = 0;
+      rows.forEach(x => {
+        const grp = String(x.grp || '').toLowerCase();
+        const code = String(x.code || '').trim();
+        const name = String(x.name || '').toLowerCase();
+        const val = +x.amount || 0;
+        if (!val) return;
+        const isDeduction = /dedu[cç]|devol|cancel|abatim/.test(grp + ' ' + name);
+        const isRev = /receit|fatur|venda|rev/.test(grp) || (!grp && /^3(\.|$)/.test(code));
+        const isExp = /desp|custo|cmv|cpv|csp|gast|exp/.test(grp) || (!grp && /^[45](\.|$)/.test(code));
+        if (isRev && !isDeduction) fat += Math.abs(val);
+        else if (isExp) desp += Math.abs(val);
+      });
+      return {
+        fat: Math.round(fat * 100) / 100,
+        desp: Math.round(desp * 100) / 100,
+        count: rows.length,
+        error: null
+      };
+    }
+
+    function ref27CalcForEnq(fat, desp, regime26, realCred, cbsBase, enqKey) {
+      const enq = REF27_ENQ[enqKey] || REF27_ENQ.padrao;
+      const aliq26 = regime26 === 'real' ? 9.25 : 3.65;
+      const deb26 = fat * (aliq26 / 100);
+      const cred26 = (regime26 === 'real' && realCred) ? desp * (9.25 / 100) : 0;
+      const total26 = Math.max(0, deb26 - cred26);
+      const saldoCred26 = Math.max(0, cred26 - deb26);
+
+      const cbsAliqEf = cbsBase * enq.factor;
+      const cbsDeb = fat * (cbsAliqEf / 100);
+      const cbsCred = desp * (cbsBase / 100);
+      const cbsLiq = Math.max(0, cbsDeb - cbsCred);
+      const saldoCredCbs = Math.max(0, cbsCred - cbsDeb);
+      const ibsTrans = fat * (0.1 / 100);
+      const total27 = cbsLiq + ibsTrans;
+
+      const diffRs = total27 - total26;
+      const diffPct = total26 > 0 ? (diffRs / total26) * 100 : (total27 > 0 ? 100 : 0);
+      const carga26 = fat > 0 ? (total26 / fat) * 100 : 0;
+      const carga27 = fat > 0 ? (total27 / fat) * 100 : 0;
+      const diffPp = carga27 - carga26;
+
+      return {
+        enqKey, enq, aliq26, deb26, cred26, total26, saldoCred26,
+        cbsBase, cbsAliqEf, cbsDeb, cbsCred, cbsLiq, saldoCredCbs,
+        ibsTrans, total27, diffRs, diffPct, carga26, carga27, diffPp
+      };
+    }
+
+    function ref27Calc(st) {
+      const fat = Math.max(0, +st.fat || 0);
+      const desp = Math.max(0, +st.desp || 0);
+      const cbsBase = Math.max(0, Math.min(50, +st.cbsBase || 0));
+      const main = ref27CalcForEnq(fat, desp, st.regime26, st.realCred, cbsBase, st.enq);
+      const matrix = Object.keys(REF27_ENQ).map(k => ref27CalcForEnq(fat, desp, st.regime26, st.realCred, cbsBase, k));
+
+      // Decisor Simples Nacional 2027 (DAS Tradicional vs. Regime Híbrido Por Fora)
+      const dasAliq = Math.max(0, Math.min(40, +st.dasAliq || 0));
+      const dasCbsPart = Math.max(0, Math.min(dasAliq, +st.dasCbsPart || 0));
+      const pctB2B = Math.max(0, Math.min(100, +st.pctB2B || 0));
+      const fatB2B = fat * (pctB2B / 100);
+
+      const dasTotal = fat * (dasAliq / 100);
+      const credTransfDas = fatB2B * (dasCbsPart / 100);
+
+      const dasRedAliq = Math.max(0, dasAliq - dasCbsPart);
+      const dasReduzido = fat * (dasRedAliq / 100);
+      const cbsIbsFora = main.total27;
+      const hibridoTotal = dasReduzido + cbsIbsFora;
+      const aliqCredIntegral = main.cbsAliqEf + 0.1;
+      const credTransfHib = fatB2B * (aliqCredIntegral / 100);
+
+      const diffCaixa = hibridoTotal - dasTotal;
+      const ganhoCredB2B = Math.max(0, credTransfHib - credTransfDas);
+      const custoLiqDas = dasTotal - credTransfDas;
+      const custoLiqHib = hibridoTotal - credTransfHib;
+      const vantagemCompetitiva = custoLiqDas - custoLiqHib; // > 0 => híbrido melhor no preço líquido B2B
+
+      let verdictKind = 'das';
+      let verdictTitle = 'Manter DAS Tradicional (Por Dentro)';
+      let verdictText = '';
+      if (fat <= 0) {
+        verdictKind = 'neutral';
+        verdictTitle = 'Informe o faturamento para comparar';
+        verdictText = 'Preencha o faturamento no simulador acima (ou clique em "Puxar da DRE") para avaliar DAS Tradicional vs. Regime Híbrido.';
+      } else if (diffCaixa <= 0.01) {
+        verdictKind = 'hibrido';
+        verdictTitle = 'Regime Híbrido (Por Fora) é mais vantajoso';
+        verdictText = `Economia direta estimada de ${F(Math.abs(diffCaixa))} no caixa em relação ao DAS tradicional, além de transferir ${F(ganhoCredB2B)} a mais de crédito integral aos clientes PJ (B2B).`;
+      } else if (pctB2B >= 30 && vantagemCompetitiva > 0) {
+        verdictKind = 'avaliar';
+        verdictTitle = 'Avaliar Regime Híbrido (estratégia comercial B2B)';
+        verdictText = `A guia direta sobe ${F(diffCaixa)}, porém os clientes PJ passam a receber ${F(ganhoCredB2B)} a mais em créditos de CBS/IBS (ganho líquido competitivo de ${F(vantagemCompetitiva)}). Indicado quando clientes exigem crédito integral ou desconto equivalente.`;
+      } else {
+        verdictKind = 'das';
+        verdictTitle = 'Manter DAS Tradicional (CBS/IBS dentro do DAS)';
+        verdictText = `Menor desembolso direto: economiza ${F(diffCaixa)} frente ao regime híbrido. Com ${ref27FmtNum(pctB2B, 0)}% de vendas B2B, o crédito extra transferido (${F(ganhoCredB2B)}) não compensa o aumento da guia.`;
+      }
+
+      // Checklist stats
+      const checks = st.checks || ref27DefaultChecks();
+      let valQ = 0, divQ = 0, penQ = 0;
+      REF27_CHECKLIST_DEF.forEach(item => {
+        const s = (checks[item.id] && checks[item.id].status) || 'pendente';
+        if (s === 'validado') valQ++;
+        else if (s === 'divergente') divQ++;
+        else penQ++;
+      });
+      const chkPct = Math.round((valQ / REF27_CHECKLIST_DEF.length) * 100);
+
+      return {
+        fat, desp, main, matrix,
+        simples: {
+          dasAliq, dasCbsPart, dasRedAliq, pctB2B, fatB2B,
+          dasTotal, credTransfDas, dasReduzido, cbsIbsFora, hibridoTotal,
+          aliqCredIntegral, credTransfHib, diffCaixa, ganhoCredB2B,
+          custoLiqDas, custoLiqHib, vantagemCompetitiva,
+          verdictKind, verdictTitle, verdictText
+        },
+        chk: { valQ, divQ, penQ, total: REF27_CHECKLIST_DEF.length, pct: chkPct }
+      };
+    }
+
+    function ref27BuildSimHtml(c, st) {
+      const m = c.main;
+      const maxBar = Math.max(m.total26, m.total27, 1);
+      const w26 = Math.round((m.total26 / maxBar) * 100);
+      const w27 = Math.round((m.total27 / maxBar) * 100);
+      const isSaving = m.diffRs < -0.01;
+      const isIncrease = m.diffRs > 0.01;
+      const diffColor = isSaving ? 'var(--lime)' : isIncrease ? 'var(--rd)' : 'var(--ink)';
+      const diffPrefix = isIncrease ? '+' : isSaving ? '−' : '';
+      const regimeLbl = st.regime26 === 'real'
+        ? (st.realCred ? 'Lucro Real · 9,25% (c/ créditos)' : 'Lucro Real · 9,25% (s/ créditos)')
+        : 'Lucro Presumido · 3,65%';
+
+      const matrixRows = c.matrix.map(r => {
+        const isSel = r.enqKey === st.enq;
+        const pfx = r.diffRs > 0.01 ? '+' : r.diffRs < -0.01 ? '−' : '';
+        const cls = r.diffRs < -0.01 ? 'st-ok' : r.diffRs > 0.01 ? 'st-er' : 'st-pd';
+        return [
+          `${isSel ? '<strong style="color:var(--lime)">▸ ' + E(r.enq.label) + '</strong>' : E(r.enq.label)}`,
+          `<span class="mono nw">${ref27FmtPct(r.cbsAliqEf)}</span>`,
+          `<span class="mono nw">${F(r.cbsDeb)}</span>`,
+          `<span class="mono nw">${F(r.cbsCred)}</span>`,
+          `<span class="mono nw">${F(r.ibsTrans)}</span>`,
+          `<span class="mono nw"><strong>${F(r.total27)}</strong></span>`,
+          `<span class="mono nw ${cls}"><strong>${pfx}${F(Math.abs(r.diffRs))}</strong> (${ref27FmtPct(r.diffPct, true)})</span>`
+        ];
+      });
+
+      return `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">PIS/COFINS 2026</span>
+            <span class="kpi-val">${F(m.total26)}</span>
+            <span class="kpi-sub">${ref27FmtPct(m.carga26)} s/ faturamento · ${E(regimeLbl)}</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">CBS + IBS 2027 (líquido)</span>
+            <span class="kpi-val" style="color:var(--lime)">${F(m.total27)}</span>
+            <span class="kpi-sub">${ref27FmtPct(m.carga27)} s/ faturamento · CBS ${ref27FmtPct(m.cbsAliqEf)} + IBS 0,10%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Diferença (2027 vs. 2026)</span>
+            <span class="kpi-val" style="color:${diffColor}">${diffPrefix}${F(Math.abs(m.diffRs))}</span>
+            <span class="kpi-sub">${ref27FmtPct(m.diffPct, true)} na guia · ${m.diffPp > 0.005 ? '+' : m.diffPp < -0.005 ? '−' : ''}${ref27FmtNum(Math.abs(m.diffPp))} p.p. s/ receita</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Créditos CBS (${ref27FmtNum(m.cbsBase, 1)}%)</span>
+            <span class="kpi-val">${F(m.cbsCred)}</span>
+            <span class="kpi-sub">${m.saldoCredCbs > 0.01 ? 'Saldo credor acumulado: ' + F(m.saldoCredCbs) : 'Sobre ' + F(c.desp) + ' de despesas tributadas'}</span>
+          </div>
+        </div>
+
+        <div class="ref-compare-grid">
+          <div class="ref-col">
+            <div class="ref-col-head">
+              <strong>Cenário 2026 · PIS/COFINS</strong>
+              <span class="ref-col-tag">${st.regime26 === 'real' ? 'REAL 9,25%' : 'PRESUMIDO 3,65%'}</span>
+            </div>
+            <div class="ref-bar-track"><div class="ref-bar-fill" style="width:${w26}%"></div></div>
+            <div class="ref-line"><span>Faturamento base</span><span class="ref-val">${F(c.fat)}</span></div>
+            <div class="ref-line"><span>Débito PIS/COFINS (${ref27FmtNum(m.aliq26)}%)</span><span class="ref-val">${F(m.deb26)}</span></div>
+            <div class="ref-line"><span>(−) Créditos s/ compras e despesas</span><span class="ref-val">${m.cred26 > 0 ? '− ' + F(m.cred26) : F(0)}</span></div>
+            <div class="ref-line"><span>IBS de transição</span><span class="ref-val">—</span></div>
+            <div class="ref-line total"><span>Total a recolher 2026</span><span class="ref-val">${F(m.total26)}</span></div>
+            <div class="ref-line"><span>Carga efetiva s/ faturamento</span><span class="ref-val">${ref27FmtPct(m.carga26)}</span></div>
+            ${m.saldoCred26 > 0.01 ? `<div class="ref-line"><span style="color:var(--lime)">Saldo credor PIS/COFINS</span><span class="ref-val" style="color:var(--lime)">${F(m.saldoCred26)}</span></div>` : ''}
+          </div>
+
+          <div class="ref-col accent">
+            <div class="ref-col-head">
+              <strong>Cenário 2027 · CBS + IBS</strong>
+              <span class="ref-col-tag">${E(m.enq.label.toUpperCase())}</span>
+            </div>
+            <div class="ref-bar-track"><div class="ref-bar-fill ${isIncrease ? 'warn' : 'lime'}" style="width:${w27}%"></div></div>
+            <div class="ref-line"><span>Alíquota CBS efetiva (base ${ref27FmtNum(m.cbsBase, 1)}% · red. ${m.enq.redLabel})</span><span class="ref-val">${ref27FmtPct(m.cbsAliqEf)}</span></div>
+            <div class="ref-line"><span>Débito CBS s/ faturamento</span><span class="ref-val">${F(m.cbsDeb)}</span></div>
+            <div class="ref-line"><span>(−) Crédito CBS (${ref27FmtNum(m.cbsBase, 1)}% s/ ${F(c.desp)})</span><span class="ref-val">${m.cbsCred > 0 ? '− ' + F(m.cbsCred) : F(0)}</span></div>
+            <div class="ref-line"><span>(+) IBS de transição (0,10% s/ faturamento)</span><span class="ref-val">${F(m.ibsTrans)}</span></div>
+            <div class="ref-line total"><span>Total a recolher 2027</span><span class="ref-val" style="color:var(--lime)">${F(m.total27)}</span></div>
+            <div class="ref-line"><span>Carga efetiva s/ faturamento</span><span class="ref-val">${ref27FmtPct(m.carga27)}</span></div>
+            ${m.saldoCredCbs > 0.01 ? `<div class="ref-line"><span style="color:var(--lime)">Saldo credor CBS (compensável/ressarc.)</span><span class="ref-val" style="color:var(--lime)">${F(m.saldoCredCbs)}</span></div>` : ''}
+          </div>
+        </div>
+
+        <p class="mt" style="margin:12px 0 4px"><strong>Sensibilidade por enquadramento 2027</strong> (comparado ao PIS/COFINS 2026 de ${F(m.total26)}):</p>
+        ${tbl(
+          ['Enquadramento', 'CBS Efet.', 'Débito CBS', 'Crédito CBS', 'IBS 0,1%', 'Total 2027', 'Diferença vs. 2026'],
+          matrixRows
+        )}
+        <p class="mt" style="font-size:12px;margin-top:4px">Nota técnica: Em 2027, o PIS/COFINS é extinto com entrada integral da CBS e alíquota-teste de 0,1% de IBS (compensável com a CBS/tributos federais conforme LC 214). Os créditos de CBS exigem documento fiscal idôneo e pagamento efetivo (Split Payment).</p>`;
+    }
+
+    function ref27BuildSimplesHtml(c) {
+      const s = c.simples;
+      const alCls = s.verdictKind === 'hibrido' ? 'al ok' : s.verdictKind === 'avaliar' ? 'al wn' : 'al';
+      const diffSign = s.diffCaixa > 0.01 ? '+' : s.diffCaixa < -0.01 ? '−' : '';
+      const diffCls = s.diffCaixa <= 0.01 ? 'st-ok' : 'st-er';
+      const compSign = s.vantagemCompetitiva > 0.01 ? '+' : s.vantagemCompetitiva < -0.01 ? '−' : '';
+      const compCls = s.vantagemCompetitiva > 0.01 ? 'st-ok' : 'st-pd';
+
+      return `
+        <div class="${alCls}" style="margin:12px 0">
+          <strong>Recomendação: ${E(s.verdictTitle)}</strong><br>
+          <span style="font-size:13px">${E(s.verdictText)}</span>
+        </div>
+        ${tbl(
+          ['Indicador', 'DAS Tradicional (Por Dentro)', 'Regime Híbrido (Por Fora)', 'Diferença (Híbrido vs. DAS)'],
+          [
+            [
+              'Guia DAS mensal/período',
+              `<span class="mono nw">${F(s.dasTotal)} (${ref27FmtPct(s.dasAliq)})</span>`,
+              `<span class="mono nw">${F(s.dasReduzido)} (${ref27FmtPct(s.dasRedAliq)})</span>`,
+              `<span class="mono nw st-ok">−${F(s.dasTotal - s.dasReduzido)}</span>`
+            ],
+            [
+              'CBS + IBS recolhidos por fora',
+              `<span class="mono nw">Incluso no DAS (${ref27FmtPct(s.dasCbsPart)})</span>`,
+              `<span class="mono nw">${F(s.cbsIbsFora)} (c/ créditos)</span>`,
+              `<span class="mono nw">+${F(s.cbsIbsFora)}</span>`
+            ],
+            [
+              '<strong>Total de tributos no caixa</strong>',
+              `<span class="mono nw"><strong>${F(s.dasTotal)}</strong></span>`,
+              `<span class="mono nw"><strong>${F(s.hibridoTotal)}</strong></span>`,
+              `<span class="mono nw ${diffCls}"><strong>${diffSign}${F(Math.abs(s.diffCaixa))}</strong></span>`
+            ],
+            [
+              `Crédito transferido a clientes B2B (${ref27FmtNum(s.pctB2B, 0)}% · ${F(s.fatB2B)})`,
+              `<span class="mono nw">${F(s.credTransfDas)} (${ref27FmtPct(s.dasCbsPart)})</span>`,
+              `<span class="mono nw" style="color:var(--lime)">${F(s.credTransfHib)} (${ref27FmtPct(s.aliqCredIntegral)})</span>`,
+              `<span class="mono nw st-ok">+${F(s.ganhoCredB2B)}</span>`
+            ],
+            [
+              '<strong>Custo tributário líquido p/ cadeia B2B</strong>',
+              `<span class="mono nw">${F(s.custoLiqDas)}</span>`,
+              `<span class="mono nw">${F(s.custoLiqHib)}</span>`,
+              `<span class="mono nw ${compCls}">${s.vantagemCompetitiva >= 0 ? 'Vantagem ' : 'Desvantagem '}${compSign}${F(Math.abs(s.vantagemCompetitiva))}</span>`
+            ]
+          ]
+        )}`;
+    }
+
+    function ref27BuildChkProgHtml(chk) {
+      return `
+        <div class="cp-prog-meta" style="margin-bottom:6px">
+          <span><strong>${chk.valQ} de ${chk.total}</strong> itens validados · <span class="st-er">${chk.divQ} divergente(s)</span> · <span class="st-pd">${chk.penQ} pendente(s)</span></span>
+          <span class="mono" style="color:var(--lime);font-weight:700">${chk.pct}%</span>
+        </div>
+        <div class="cp-prog-track"><div class="cp-prog-fill" style="width:${chk.pct}%"></div></div>`;
+    }
+
+    async function reforma2027() {
+      const cliObj = CL[V.cid] || {};
+      const cliRegime = String(cliObj.regime || '');
+      const isSimples = /simples|mei/i.test(cliRegime);
+      const defaultReg26 = /real/i.test(cliRegime) ? 'real' : 'presumido';
+
+      if (!REF27_STATE || REF27_STATE.cid !== V.cid) {
+        const saved = ref27LoadStore(V.cid);
+        const from = (saved && saved.from) || V.from;
+        const to = (saved && saved.to) || V.to;
+        const dre = await ref27PullDre(from, to);
+
+        const checks = ref27DefaultChecks();
+        if (saved && saved.checks) {
+          REF27_CHECKLIST_DEF.forEach(item => {
+            const sc = saved.checks[item.id];
+            if (sc && ['pendente', 'validado', 'divergente'].includes(sc.status)) {
+              checks[item.id] = { status: sc.status, note: String(sc.note || '') };
+            }
+          });
+        }
+
+        const useManual = !!(saved && saved.manualEdited);
+        REF27_STATE = {
+          cid: V.cid,
+          from,
+          to,
+          dreFat: dre.fat,
+          dreDesp: dre.desp,
+          dreCount: dre.count,
+          dreError: dre.error,
+          fat: useManual ? (+saved.fat || 0) : dre.fat,
+          desp: useManual ? (+saved.desp || 0) : dre.desp,
+          manualEdited: useManual,
+          regime26: (saved && (saved.regime26 === 'real' || saved.regime26 === 'presumido')) ? saved.regime26 : defaultReg26,
+          realCred: saved && typeof saved.realCred === 'boolean' ? saved.realCred : true,
+          enq: (saved && REF27_ENQ[saved.enq]) ? saved.enq : 'padrao',
+          cbsBase: (saved && typeof saved.cbsBase === 'number' && !isNaN(saved.cbsBase)) ? saved.cbsBase : 11.2,
+          anexo: (saved && REF27_ANEXOS[saved.anexo]) ? saved.anexo : 'personalizado',
+          dasAliq: (saved && typeof saved.dasAliq === 'number' && !isNaN(saved.dasAliq)) ? saved.dasAliq : 11.2,
+          dasCbsPart: (saved && typeof saved.dasCbsPart === 'number' && !isNaN(saved.dasCbsPart)) ? saved.dasCbsPart : 4.5,
+          pctB2B: (saved && typeof saved.pctB2B === 'number' && !isNaN(saved.pctB2B)) ? saved.pctB2B : 60,
+          checks,
+          aiText: (saved && saved.aiText) || '',
+          aiAt: (saved && saved.aiAt) || ''
+        };
+      }
+
+      const st = REF27_STATE;
+      const calc = ref27Calc(st);
+
+      const dreInfo = st.dreError
+        ? `<div class="al wn" id="ref27_dre_note" style="margin:8px 0 0;font-size:12.5px">Não foi possível ler a DRE automaticamente (${E(st.dreError)}). Você pode digitar o faturamento e as despesas manualmente abaixo.</div>`
+        : st.dreCount > 0
+          ? `<div class="mt" id="ref27_dre_note" style="margin:6px 0 0">Base DRE (${fd(st.from)} a ${fd(st.to)} · ${st.dreCount} conta(s)): Faturamento <strong class="mono">${F(st.dreFat)}</strong> · Despesas/Custos <strong class="mono">${F(st.dreDesp)}</strong>${st.manualEdited ? ' · <span style="color:var(--or)">valores ajustados manualmente</span>' : ''}</div>`
+          : `<div class="mt" id="ref27_dre_note" style="margin:6px 0 0">Nenhum lançamento encontrado na DRE de ${fd(st.from)} a ${fd(st.to)} — informe os valores manualmente ou ajuste o período e clique em <strong>Puxar da DRE</strong>.</div>`;
+
+      const enqOpts = Object.entries(REF27_ENQ).map(([k, v]) =>
+        `<option value="${k}"${st.enq === k ? ' selected' : ''}>${E(v.label)}</option>`
+      ).join('');
+
+      const anexoOpts = Object.entries(REF27_ANEXOS).map(([k, v]) =>
+        `<option value="${k}"${st.anexo === k ? ' selected' : ''}>${E(v.label)}</option>`
+      ).join('');
+
+      const chkHtml = REF27_CHECKLIST_DEF.map(item => {
+        const cur = (st.checks[item.id] && st.checks[item.id].status) || 'pendente';
+        const note = (st.checks[item.id] && st.checks[item.id].note) || '';
+        return `
+          <div class="ref-chk-item" id="ref_chk_${item.id}" data-st="${cur}">
+            <div class="ref-chk-top">
+              <div style="flex:1;min-width:200px">
+                <div class="ref-chk-title">${E(item.title)}</div>
+                <div class="ref-chk-desc">${E(item.desc)}</div>
+              </div>
+              <div class="ref-seg" role="group" aria-label="Status de ${E(item.title)}">
+                <button type="button" class="${cur === 'pendente' ? 'on-pendente' : ''}" onclick="ref27SetChk('${item.id}','pendente')">Pendente</button>
+                <button type="button" class="${cur === 'validado' ? 'on-validado' : ''}" onclick="ref27SetChk('${item.id}','validado')">Validado</button>
+                <button type="button" class="${cur === 'divergente' ? 'on-divergente' : ''}" onclick="ref27SetChk('${item.id}','divergente')">Divergente</button>
+              </div>
+            </div>
+            <input type="text" value="${E(note)}" placeholder="Observação ou pendência específica (opcional — entra no parecer da IA)" oninput="ref27SetChkNote('${item.id}',this.value)" style="width:100%;font-size:12.5px;padding:7px 10px;min-height:34px">
+          </div>`;
+      }).join('');
+
+      const hasPhone = !!waNum(cliObj.phone || '');
+
+      return `
+        <div class="pg-head" style="margin-bottom:8px">
+          <div>
+            <h2>Reforma Tributária 2027</h2>
+            <p class="mt" style="margin:3px 0 0">Planejamento de transição CBS/IBS, decisão do Simples Nacional e conformidade para janeiro/2027.</p>
+          </div>
+          <div class="row" style="margin:0">
+            <button type="button" class="b" onclick="ref27GenAI(this)">Gerar Parecer Executivo 2027 para o Empresário (IA)</button>
+          </div>
+        </div>
+
+        <!-- 1. SIMULADOR COMPARATIVO 2026 x 2027 -->
+        <div class="c">
+          <div class="pg-head" style="margin-bottom:6px">
+            <div>
+              <h3>1. Simulador Comparativo 2026 × 2027</h3>
+              <p class="mt" style="margin:2px 0 0">Fim do PIS/COFINS e entrada da CBS + 0,1% de IBS de transição.</p>
+            </div>
+            <div class="row" style="margin:0">
+              ${fl('ref_from', 'DRE de', st.from, 145, 'date')}
+              ${fl('ref_to', 'Até', st.to, 145, 'date')}
+              <button type="button" class="b o s" style="min-height:38px" onclick="ref27ReloadDre(this)">Puxar da DRE</button>
+            </div>
+          </div>
+          ${dreInfo}
+          <div class="row" style="margin-top:14px">
+            <label>Faturamento no período (R$)<input id="ref_fat" type="text" inputmode="decimal" value="${ref27FmtNum(st.fat)}" oninput="ref27OnInput(true)" style="width:185px" class="mono"></label>
+            <label>Compras / Despesas tributadas (R$)<input id="ref_desp" type="text" inputmode="decimal" value="${ref27FmtNum(st.desp)}" oninput="ref27OnInput(true)" style="width:205px" class="mono"></label>
+            <label>Regime 2026 (PIS/COFINS)
+              <select id="ref_reg26" onchange="ref27OnInput(false)">
+                <option value="presumido"${st.regime26 === 'presumido' ? ' selected' : ''}>Lucro Presumido (3,65%)</option>
+                <option value="real"${st.regime26 === 'real' ? ' selected' : ''}>Lucro Real (9,25%)</option>
+              </select>
+            </label>
+            <label>Enquadramento 2027 (redutor)
+              <select id="ref_enq" onchange="ref27OnInput(false)">${enqOpts}</select>
+            </label>
+            <label>Alíquota base CBS 2027 (%)<input id="ref_cbs" type="text" inputmode="decimal" value="${ref27FmtNum(st.cbsBase, 1)}" oninput="ref27OnInput(false)" style="width:130px" class="mono"></label>
+          </div>
+          <label class="row-check" id="ref_real_cred_wrap" style="margin:4px 0 6px;display:${st.regime26 === 'real' ? 'flex' : 'none'}">
+            <input id="ref_real_cred" type="checkbox" ${st.realCred ? 'checked' : ''} onchange="ref27OnInput(false)">
+            Abater crédito de PIS/COFINS (9,25%) sobre as compras/despesas no cenário 2026 (Lucro Real não cumulativo)
+          </label>
+          <div id="ref27_sim_out">${ref27BuildSimHtml(calc, st)}</div>
+        </div>
+
+        <!-- 2. DECISOR SIMPLES NACIONAL 2027 -->
+        <div class="c" style="${isSimples ? 'border-color:rgba(169,255,0,0.4)' : ''}">
+          <div class="pg-head" style="margin-bottom:4px">
+            <div>
+              <h3>2. Decisor Simples Nacional 2027 ${isSimples ? '<span class="doc-tag nfe" style="margin-left:6px;vertical-align:middle">REGIME ATUAL</span>' : ''}</h3>
+              <p class="mt" style="margin:2px 0 0">DAS Tradicional (CBS/IBS por dentro) vs. Regime Híbrido (por fora) para transferência de crédito integral a clientes B2B (PJ).</p>
+            </div>
+          </div>
+          ${!isSimples ? `<p class="mt" style="font-size:12.5px">Este cliente está cadastrado como <strong>${E(cliRegime || 'não informado')}</strong>. Você ainda pode usar o decisor abaixo para estudos de migração ou planejamento tributário.</p>` : ''}
+          <div class="row" style="margin-top:10px">
+            <label>Referência de Anexo (opcional)
+              <select id="ref_anexo" onchange="ref27ApplyAnexo(this.value)">${anexoOpts}</select>
+            </label>
+            <label>Alíquota efetiva atual do DAS (%)<input id="ref_das" type="text" inputmode="decimal" value="${ref27FmtNum(st.dasAliq)}" oninput="ref27OnInput(false)" style="width:145px" class="mono"></label>
+            <label>Parcela consumo (CBS/IBS) no DAS (%)<input id="ref_das_cbs" type="text" inputmode="decimal" value="${ref27FmtNum(st.dasCbsPart)}" oninput="ref27OnInput(false)" style="width:165px" class="mono"></label>
+            <label>Vendas para clientes B2B / PJ (%)<input id="ref_b2b" type="number" min="0" max="100" step="1" value="${Math.round(st.pctB2B)}" oninput="ref27OnInput(false)" style="width:145px" class="mono"></label>
+          </div>
+          <div id="ref27_simples_out">${ref27BuildSimplesHtml(calc)}</div>
+        </div>
+
+        <!-- 3. CHECKLIST DE CONFORMIDADE JANEIRO/2027 -->
+        <div class="c">
+          <div class="pg-head" style="margin-bottom:8px">
+            <div>
+              <h3>3. Checklist de Conformidade — Janeiro/2027</h3>
+              <p class="mt" style="margin:2px 0 0">Acompanhamento de prontidão salvo automaticamente para este cliente.</p>
+            </div>
+            <span class="mt" style="margin:0;font-size:12px">Clique no status para alternar</span>
+          </div>
+          <div id="ref27_chk_prog">${ref27BuildChkProgHtml(calc.chk)}</div>
+          <div class="ref-chk-list">${chkHtml}</div>
+        </div>
+
+        <!-- 4. PARECER EXECUTIVO 2027 (IA -> WHATSAPP) -->
+        <div class="c" id="ref27_ai_card">
+          <div class="pg-head" style="margin-bottom:6px">
+            <div>
+              <h3>4. Parecer Executivo 2027 para o Empresário (IA)</h3>
+              <p class="mt" style="margin:2px 0 0">Traduz os números da simulação e pendências do checklist em uma mensagem curta, clara e sem "contabilês" para WhatsApp.</p>
+            </div>
+            <button type="button" class="b" id="ref27_ai_btn" onclick="ref27GenAI(this)">Gerar Parecer Executivo 2027 para o Empresário (IA)</button>
+          </div>
+          <span id="ref27_ai_st" class="mt" style="display:block">${st.aiAt ? 'Último parecer gerado em ' + E(st.aiAt) + '.' : ''}</span>
+          <div id="ref27_ai_wrap" style="display:${st.aiText ? 'block' : 'none'};margin-top:10px">
+            <textarea id="ref27_ai_out" class="ref-ai-box" oninput="if(REF27_STATE){REF27_STATE.aiText=this.value;ref27SaveStore(REF27_STATE);}" placeholder="O parecer gerado pela IA aparecerá aqui...">${E(st.aiText)}</textarea>
+            <div class="row" style="margin:10px 0 0">
+              <button type="button" class="b" onclick="ref27CopyAI()">Copiar para WhatsApp</button>
+              <button type="button" class="b o" onclick="ref27OpenWa()">${hasPhone ? 'Enviar no WhatsApp do cliente' : 'Abrir no WhatsApp'}</button>
+              <button type="button" class="b o s" onclick="ref27ClearAI()">Limpar</button>
+            </div>
+          </div>
+          <p class="mt" style="font-size:12px;margin:8px 0 0">Utiliza a configuração de IA ativa do escritório (Edge Function <code>ai</code>), enviando apenas valores simulados, regime e status do checklist — sem expor CPF ou CNPJ no texto.</p>
+        </div>`;
+    }
+
+    function ref27OnInput(markManual) {
+      if (!REF27_STATE) return;
+      const st = REF27_STATE;
+      st.fat = ref27Num(document.getElementById('ref_fat')?.value);
+      st.desp = ref27Num(document.getElementById('ref_desp')?.value);
+      if (markManual) st.manualEdited = true;
+      st.regime26 = document.getElementById('ref_reg26')?.value === 'real' ? 'real' : 'presumido';
+      st.realCred = !!document.getElementById('ref_real_cred')?.checked;
+      const enqEl = document.getElementById('ref_enq');
+      if (enqEl && REF27_ENQ[enqEl.value]) st.enq = enqEl.value;
+      st.cbsBase = Math.min(50, ref27Num(document.getElementById('ref_cbs')?.value));
+      st.dasAliq = Math.min(40, ref27Num(document.getElementById('ref_das')?.value));
+      st.dasCbsPart = Math.min(st.dasAliq, ref27Num(document.getElementById('ref_das_cbs')?.value));
+      st.pctB2B = Math.min(100, ref27Num(document.getElementById('ref_b2b')?.value));
+
+      const rcWrap = document.getElementById('ref_real_cred_wrap');
+      if (rcWrap) rcWrap.style.display = st.regime26 === 'real' ? 'flex' : 'none';
+
+      ref27SaveStore(st);
+      const calc = ref27Calc(st);
+      const simOut = document.getElementById('ref27_sim_out');
+      const smpOut = document.getElementById('ref27_simples_out');
+      if (simOut) simOut.innerHTML = ref27BuildSimHtml(calc, st);
+      if (smpOut) smpOut.innerHTML = ref27BuildSimplesHtml(calc);
+    }
+
+    function ref27ApplyAnexo(val) {
+      if (!REF27_STATE) return;
+      const preset = REF27_ANEXOS[val];
+      REF27_STATE.anexo = preset ? val : 'personalizado';
+      if (preset && preset.das !== null) {
+        const dEl = document.getElementById('ref_das');
+        const cEl = document.getElementById('ref_das_cbs');
+        if (dEl) dEl.value = ref27FmtNum(preset.das);
+        if (cEl) cEl.value = ref27FmtNum(preset.cbsPart);
+      }
+      ref27OnInput(false);
+    }
+
+    async function ref27ReloadDre(btnEl) {
+      if (!REF27_STATE) return;
+      const from = g('ref_from') || REF27_STATE.from;
+      const to = g('ref_to') || REF27_STATE.to;
+      const oldTxt = btnEl ? btnEl.innerText : 'Puxar da DRE';
+      if (btnEl) { btnEl.disabled = true; btnEl.innerText = 'Lendo DRE…'; }
+
+      const dre = await ref27PullDre(from, to);
+      if (btnEl) { btnEl.disabled = false; btnEl.innerText = oldTxt; }
+
+      REF27_STATE.from = from;
+      REF27_STATE.to = to;
+      REF27_STATE.dreFat = dre.fat;
+      REF27_STATE.dreDesp = dre.desp;
+      REF27_STATE.dreCount = dre.count;
+      REF27_STATE.dreError = dre.error;
+
+      if (dre.error) return err('Erro ao puxar DRE: ' + dre.error);
+
+      REF27_STATE.fat = dre.fat;
+      REF27_STATE.desp = dre.desp;
+      REF27_STATE.manualEdited = false;
+      ref27SaveStore(REF27_STATE);
+
+      const fEl = document.getElementById('ref_fat');
+      const dEl = document.getElementById('ref_desp');
+      if (fEl) fEl.value = ref27FmtNum(dre.fat);
+      if (dEl) dEl.value = ref27FmtNum(dre.desp);
+
+      const noteEl = document.getElementById('ref27_dre_note');
+      if (noteEl) {
+        noteEl.className = 'mt';
+        noteEl.innerHTML = dre.count > 0
+          ? `Base DRE (${fd(from)} a ${fd(to)} · ${dre.count} conta(s)): Faturamento <strong class="mono">${F(dre.fat)}</strong> · Despesas/Custos <strong class="mono">${F(dre.desp)}</strong>`
+          : `Nenhum lançamento encontrado na DRE de ${fd(from)} a ${fd(to)} — informe os valores manualmente.`;
+      }
+
+      const calc = ref27Calc(REF27_STATE);
+      const simOut = document.getElementById('ref27_sim_out');
+      const smpOut = document.getElementById('ref27_simples_out');
+      if (simOut) simOut.innerHTML = ref27BuildSimHtml(calc, REF27_STATE);
+      if (smpOut) smpOut.innerHTML = ref27BuildSimplesHtml(calc);
+      info(dre.count > 0 ? `DRE carregada (${dre.count} conta(s)).` : 'DRE consultada, sem lançamentos no período.');
+    }
+
+    function ref27SetChk(id, status) {
+      if (!REF27_STATE || !REF27_STATE.checks[id]) return;
+      REF27_STATE.checks[id].status = status;
+      ref27SaveStore(REF27_STATE);
+
+      const row = document.getElementById('ref_chk_' + id);
+      if (row) {
+        row.setAttribute('data-st', status);
+        const btns = row.querySelectorAll('.ref-seg button');
+        ['pendente', 'validado', 'divergente'].forEach((k, idx) => {
+          if (btns[idx]) btns[idx].className = k === status ? 'on-' + k : '';
+        });
+      }
+      const prog = document.getElementById('ref27_chk_prog');
+      if (prog) prog.innerHTML = ref27BuildChkProgHtml(ref27Calc(REF27_STATE).chk);
+    }
+
+    function ref27SetChkNote(id, text) {
+      if (!REF27_STATE || !REF27_STATE.checks[id]) return;
+      REF27_STATE.checks[id].note = String(text || '');
+      ref27SaveStore(REF27_STATE);
+    }
+
+    async function ref27GenAI(btnEl) {
+      if (!REF27_STATE) return;
+      const st = REF27_STATE;
+      const c = ref27Calc(st);
+      const m = c.main;
+      const s = c.simples;
+      const cliObj = CL[V.cid] || {};
+      const cliRegime = cliObj.regime || (st.regime26 === 'real' ? 'Lucro Real' : 'Lucro Presumido');
+      const isSimples = /simples|mei/i.test(cliRegime);
+      const officeName = (P && P.offices && P.offices.name) || 'nosso escritório contábil';
+
+      const statusLabel = k => k === 'validado' ? 'Validado' : k === 'divergente' ? 'Divergente' : 'Pendente';
+      const chkLines = REF27_CHECKLIST_DEF.map(item => {
+        const cur = st.checks[item.id] || { status: 'pendente', note: '' };
+        return `- ${item.title}: ${statusLabel(cur.status)}${cur.note ? ' (' + cur.note.trim() + ')' : ''}`;
+      }).join('\n');
+
+      const diffPrefix = m.diffRs > 0.01 ? '+' : m.diffRs < -0.01 ? '-' : '';
+      const prompt = [
+        'Redija um parecer executivo curto, claro e acolhedor em português do Brasil, SEM "contabilês", pronto para o contador copiar e enviar no WhatsApp do empresário sobre a Reforma Tributária (Janeiro/2027).',
+        'Saudação obrigatória: inicie a mensagem com "Prezado(a) Sr.(a)," ou "Olá, Sr.(a)," — NUNCA escreva "Olá, *o cliente*!", "o cliente", "[Nome]" nem o nome real da pessoa ou da empresa.',
+        'Regras de formato: máximo de 180 a 230 palavras; use frases curtas, parágrafos fáceis de ler no celular e marcadores simples com hífen ou negrito leve (*palavra* estilo WhatsApp). Não invente valores nem mencione nome, razão social ou CPF/CNPJ.',
+        '',
+        'Dados simulados da empresa:',
+        `- Regime cadastrado: ${cliRegime}`,
+        `- Período de referência: ${fd(st.from)} a ${fd(st.to)}`,
+        `- Faturamento considerado: ${F(c.fat)}`,
+        `- Compras/despesas tributadas (base de crédito): ${F(c.desp)}`,
+        `- Enquadramento 2027: ${m.enq.label}`,
+        `- Cenário 2026 (PIS/COFINS ${st.regime26 === 'real' ? '9,25% Real' : '3,65% Presumido'}${st.regime26 === 'real' && st.realCred ? ' com créditos' : ''}): ${F(m.total26)} (${ref27FmtPct(m.carga26)} do faturamento)`,
+        `- Cenário 2027 (CBS efetiva ${ref27FmtPct(m.cbsAliqEf)} menos créditos de ${F(m.cbsCred)} + IBS transição 0,1% de ${F(m.ibsTrans)}): ${F(m.total27)} (${ref27FmtPct(m.carga27)} do faturamento)`,
+        `- Diferença estimada 2027 vs 2026: ${diffPrefix}${F(Math.abs(m.diffRs))} (${ref27FmtPct(m.diffPct, true)})`,
+        m.saldoCredCbs > 0.01 ? `- Saldo credor estimado de CBS: ${F(m.saldoCredCbs)}` : '',
+        isSimples
+          ? `- Simulador Simples Nacional 2027 (${ref27FmtNum(s.pctB2B, 0)}% vendas PJ/B2B): DAS Tradicional ${F(s.dasTotal)} vs Regime Híbrido por fora ${F(s.hibridoTotal)} (crédito extra gerado aos clientes PJ: ${F(s.ganhoCredB2B)}). Indicação técnica: ${s.verdictTitle}.`
+          : `- Nota opcional Simples (se aplicável): ${s.verdictTitle}.`,
+        '',
+        `Checklist de prontidão Janeiro/2027 (${c.chk.valQ}/${c.chk.total} validados, ${c.chk.divQ} divergentes, ${c.chk.penQ} pendentes):`,
+        chkLines,
+        '',
+        `Finalize convidando o empresário para alinhar os próximos passos com ${officeName}.`
+      ].filter(Boolean).join('\n');
+
+      const card = document.getElementById('ref27_ai_card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      const mainBtn = document.getElementById('ref27_ai_btn');
+      const targets = [btnEl, mainBtn].filter((el, i, arr) => el && arr.indexOf(el) === i);
+      const oldTxts = targets.map(b => b.innerText);
+      targets.forEach(b => { b.disabled = true; b.innerText = 'Gerando parecer com IA…'; });
+
+      const stEl = document.getElementById('ref27_ai_st');
+      if (stEl) stEl.textContent = 'Consultando o assistente de IA do escritório…';
+
+      const { data, msg } = await iaCall({
+        action: 'chat',
+        client_id: V.cid,
+        message: prompt,
+        history: []
+      });
+
+      targets.forEach((b, i) => { b.disabled = false; b.innerText = oldTxts[i]; });
+
+      if (msg) {
+        if (stEl) stEl.textContent = '';
+        return err(msg);
+      }
+
+      const txt = String((data && data.text) || '').trim();
+      if (!txt) {
+        if (stEl) stEl.textContent = '';
+        return err('A IA retornou uma resposta vazia. Verifique a configuração de IA do escritório.');
+      }
+
+      const nowStr = new Date().toLocaleString('pt-BR');
+      st.aiText = txt;
+      st.aiAt = nowStr;
+      ref27SaveStore(st);
+
+      const wrap = document.getElementById('ref27_ai_wrap');
+      const out = document.getElementById('ref27_ai_out');
+      if (out) out.value = txt;
+      if (wrap) wrap.style.display = 'block';
+      if (stEl) stEl.textContent = 'Parecer gerado em ' + nowStr + '. Revise se desejar e copie para o WhatsApp.';
+      info('Parecer executivo 2027 gerado!');
+    }
+
+    async function ref27CopyAI() {
+      const el = document.getElementById('ref27_ai_out');
+      const txt = (el && el.value) || (REF27_STATE && REF27_STATE.aiText) || '';
+      if (!txt.trim()) return err('Gere o parecer antes de copiar.');
+      try {
+        await navigator.clipboard.writeText(txt);
+        info('Parecer copiado para o WhatsApp!');
+      } catch (_) {
+        if (el) { el.focus(); el.select(); document.execCommand('copy'); info('Parecer copiado!'); }
+        else err('Não foi possível copiar automaticamente. Selecione o texto manualmente.');
+      }
+    }
+
+    function ref27OpenWa() {
+      const txt = (document.getElementById('ref27_ai_out')?.value || REF27_STATE?.aiText || '').trim();
+      if (!txt) return err('Gere o parecer antes de abrir no WhatsApp.');
+      const num = waNum(CL[V.cid]?.phone || '');
+      const url = num
+        ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt)
+        : 'https://wa.me/?text=' + encodeURIComponent(txt);
+      openUrl(url);
+    }
+
+    function ref27ClearAI() {
+      if (!REF27_STATE) return;
+      REF27_STATE.aiText = '';
+      REF27_STATE.aiAt = '';
+      ref27SaveStore(REF27_STATE);
+      const out = document.getElementById('ref27_ai_out');
+      const wrap = document.getElementById('ref27_ai_wrap');
+      const stEl = document.getElementById('ref27_ai_st');
+      if (out) out.value = '';
+      if (wrap) wrap.style.display = 'none';
+      if (stEl) stEl.textContent = '';
+    }
+
+    /* =========================================================
        13. RETIRADAS DE SÓCIOS
        ========================================================= */
     async function retSem() {
@@ -4691,7 +6100,7 @@
             Minha chave é de plano pago (o provedor não usa os dados para treino). Libera leitura de extratos em PDF/imagem.
           </label>
           <div class="al wn" style="font-size:13px;margin:10px 0">
-            <strong>Leitura de extratos:</strong> Google Gemini e Anthropic leem arquivos PDF e imagens (JPG/PNG) diretamente. Já OpenAI, Groq e OpenRouter aceitam apenas imagens (JPG/PNG) para leitura de extratos (não aceitam PDF direto).
+            <strong>Leitura de extratos:</strong> Google Gemini e Anthropic leem PDF e imagens (JPG/PNG) diretamente. Já OpenAI, Groq e OpenRouter aceitam apenas imagens (JPG/PNG).
           </div>
           <div class="row">
             <button class="b" onclick="saveIA()">Salvar</button>
@@ -5630,7 +7039,496 @@
     }
 
     /* =========================================================
-       18. INICIALIZAÇÃO
+       18. SOLICITAÇÃO DE NFS-E EXCLUSIVA PARA MEI
+       ========================================================= */
+    let MEI_NFSE_CACHE = {};
+    let MEI_NFSE_PENDING = 0;
+    let MEI_NFSE_FILTER = 'pendentes';
+
+    function getActiveClientInfo() {
+      const fromCl = (typeof CL !== 'undefined' && V.cid && CL[V.cid]) ? CL[V.cid] : null;
+      const fromLink = (typeof CP_LINK !== 'undefined' && CP_LINK && CP_LINK.clients && (!V.cid || CP_LINK.client_id === V.cid || CP_LINK.clients.id === V.cid))
+        ? CP_LINK.clients
+        : null;
+      return fromCl || fromLink || null;
+    }
+
+    function isActiveClientMei() {
+      const cliObj = getActiveClientInfo();
+      return String(cliObj?.regime || '').trim().toUpperCase() === 'MEI';
+    }
+
+    function okCpf(cpf) {
+      const d = String(cpf || '').replace(/\D/g, '');
+      if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+      for (let t = 9; t < 11; t++) {
+        let sum = 0;
+        for (let i = 0; i < t; i++) sum += Number(d[i]) * ((t + 1) - i);
+        const digit = ((10 * sum) % 11) % 10;
+        if (Number(d[t]) !== digit) return false;
+      }
+      return true;
+    }
+
+    function okCpfCnpj(val) {
+      const raw = String(val || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+      if (/^\d{11}$/.test(raw)) return okCpf(raw);
+      if (raw.length === 14) return okC(raw);
+      return false;
+    }
+
+    function fmtCpfCnpj(val) {
+      const raw = String(val || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+      if (/^\d{11}$/.test(raw)) return raw.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+      if (raw.length === 14) return mkC(raw);
+      return String(val || '');
+    }
+
+    function meiFmtDateTime(isoStr) {
+      if (!isoStr) return '—';
+      try {
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return String(isoStr);
+        return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (_) {
+        return String(isoStr);
+      }
+    }
+
+    function meiStoreKey() {
+      return 'cp_mei_nfse_v1_' + (P?.office_id || 'local');
+    }
+
+    function meiReadLocalStore() {
+      try {
+        const raw = localStorage.getItem(meiStoreKey());
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function meiWriteLocalStore(list) {
+      try {
+        localStorage.setItem(meiStoreKey(), JSON.stringify((list || []).slice(0, 200)));
+      } catch (_) {
+        // ignore quota errors
+      }
+    }
+
+    function meiUpsertLocal(rec) {
+      const list = meiReadLocalStore();
+      const idx = list.findIndex(x => x.id === rec.id);
+      if (idx >= 0) list[idx] = { ...list[idx], ...rec };
+      else list.unshift(rec);
+      meiWriteLocalStore(list);
+    }
+
+    function meiIsTicketRow(row) {
+      if (!row) return false;
+      const subj = String(row.assunto || '');
+      const msg = String(row.mensagem || '');
+      return subj.startsWith('[MEI NFS-e]') || msg.includes('"__cp_mei_nfse"');
+    }
+
+    function meiParseTicketRow(row) {
+      let payload = {};
+      let reply = {};
+      try { payload = JSON.parse(row.mensagem || '{}') || {}; } catch (_) { payload = {}; }
+      try { reply = row.office_reply ? (JSON.parse(row.office_reply) || {}) : {}; } catch (_) { reply = {}; }
+      const isEmitida = row.status === 'concluido' || reply.status === 'Emitida' || !!reply.pdf_path || !!reply.pdf_data_url;
+      return {
+        id: row.id,
+        client_id: row.client_id || payload.client_id || '',
+        office_id: row.office_id || payload.office_id || P?.office_id || '',
+        mei_name: payload.mei_name || '',
+        mei_cnpj: payload.mei_cnpj || '',
+        mei_phone: payload.mei_phone || '',
+        tomador_doc: payload.tomador_doc || '',
+        tomador_nome: payload.tomador_nome || '',
+        descricao: payload.descricao || '',
+        valor: Number(payload.valor) || 0,
+        status: isEmitida ? 'Emitida' : 'Pendente',
+        created_at: row.created_at || payload.created_at || new Date().toISOString(),
+        pdf_path: reply.pdf_path || payload.pdf_path || null,
+        pdf_name: reply.pdf_name || payload.pdf_name || null,
+        pdf_data_url: reply.pdf_data_url || payload.pdf_data_url || null,
+        completed_at: reply.completed_at || payload.completed_at || null,
+        _source: 'supabase'
+      };
+    }
+
+    async function meiLoadRequests(clientIdOpt = null) {
+      const byId = new Map();
+
+      meiReadLocalStore().forEach(item => {
+        if (!item || !item.id) return;
+        if (clientIdOpt && item.client_id !== clientIdOpt) return;
+        byId.set(item.id, item);
+      });
+
+      if (SB && P?.office_id) {
+        try {
+          let query = SB.from('client_tickets').select('*').order('created_at', { ascending: false });
+          if (clientIdOpt) query = query.eq('client_id', clientIdOpt);
+          else query = query.eq('office_id', P.office_id);
+          const { data, error } = await query;
+          if (!error && Array.isArray(data)) {
+            data.forEach(row => {
+              if (!meiIsTicketRow(row)) return;
+              const parsed = meiParseTicketRow(row);
+              const existing = byId.get(parsed.id) || {};
+              byId.set(parsed.id, {
+                ...existing,
+                ...parsed,
+                pdf_data_url: parsed.pdf_data_url || existing.pdf_data_url || null
+              });
+            });
+          }
+        } catch (_) {
+          // graceful fallback to in-memory / localStorage
+        }
+      }
+
+      const list = [...byId.values()].sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+      list.forEach(item => { MEI_NFSE_CACHE[item.id] = item; });
+      return list;
+    }
+
+    async function meiRefreshPendingCount() {
+      try {
+        const list = await meiLoadRequests(null);
+        MEI_NFSE_PENDING = list.filter(x => x.status !== 'Emitida').length;
+      } catch (_) {
+        MEI_NFSE_PENDING = 0;
+      }
+    }
+
+    function openMeiNfseModal() {
+      if (!isActiveClientMei()) return;
+      const bd = document.getElementById('cp-mei-nfse-backdrop');
+      const form = document.getElementById('cp-mei-nfse-form');
+      const sub = document.getElementById('cp-mei-nfse-sub');
+      const cliObj = getActiveClientInfo();
+      if (form) form.reset();
+      if (sub) {
+        const cnpjFmt = cliObj?.cnpj ? ` · CNPJ ${mkC(cliObj.cnpj)}` : '';
+        sub.textContent = `Empresa solicitante: ${cliObj?.name || V.cn || 'MEI'}${cnpjFmt}`;
+      }
+      if (bd) bd.classList.add('open');
+      setTimeout(() => document.getElementById('mei_nf_doc')?.focus(), 25);
+    }
+
+    function closeMeiNfseModal() {
+      const bd = document.getElementById('cp-mei-nfse-backdrop');
+      if (bd) bd.classList.remove('open');
+    }
+
+    async function submitMeiNfseModal() {
+      if (!isActiveClientMei()) return err('Disponível apenas para empresas enquadradas no MEI.');
+      const rawDoc = g('mei_nf_doc');
+      const nome = g('mei_nf_nome');
+      const desc = g('mei_nf_desc');
+      const val = pn(g('mei_nf_val'));
+
+      if (!rawDoc || !okCpfCnpj(rawDoc)) {
+        return err('Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido para o tomador.');
+      }
+      if (!nome) return err('Informe o Nome ou Razão Social do tomador.');
+      if (!desc) return err('Descreva o serviço prestado.');
+      if (!(val > 0)) return err('Informe um valor de serviço maior que zero.');
+
+      const btn = document.getElementById('mei_nf_submit');
+      const oldTxt = btn ? btn.innerText : '';
+      if (btn) { btn.disabled = true; btn.innerText = 'Enviando…'; }
+
+      try {
+        const cliObj = getActiveClientInfo();
+        const docNorm = rawDoc.toUpperCase().replace(/[^0-9A-Z]/g, '');
+        const nowIso = new Date().toISOString();
+        const rec = {
+          id: 'mei_' + crypto.randomUUID(),
+          client_id: V.cid,
+          office_id: P?.office_id || '',
+          mei_name: cliObj?.name || V.cn || 'MEI',
+          mei_cnpj: cliObj?.cnpj || '',
+          mei_phone: cliObj?.phone || '',
+          tomador_doc: docNorm,
+          tomador_nome: nome,
+          descricao: desc,
+          valor: val,
+          status: 'Pendente',
+          created_at: nowIso,
+          pdf_path: null,
+          pdf_name: null,
+          pdf_data_url: null,
+          completed_at: null,
+          _source: 'local'
+        };
+
+        if (SB && P?.office_id && U?.id) {
+          try {
+            const { data: ins, error } = await SB.from('client_tickets').insert({
+              office_id: P.office_id,
+              client_id: V.cid,
+              created_by: U.id,
+              categoria: 'outros',
+              assunto: ('[MEI NFS-e] ' + nome + ' — ' + F(val)).slice(0, 140),
+              mensagem: JSON.stringify({ __cp_mei_nfse: 1, ...rec }),
+              status: 'solicitado'
+            }).select('id, created_at').maybeSingle();
+            if (!error && ins?.id) {
+              rec.id = ins.id;
+              rec.created_at = ins.created_at || nowIso;
+              rec._source = 'supabase';
+            }
+          } catch (_) {
+            // keep local persistence fallback without failing
+          }
+        }
+
+        MEI_NFSE_CACHE[rec.id] = rec;
+        meiUpsertLocal(rec);
+        closeMeiNfseModal();
+        info('Solicitação de NFS-e enviada com sucesso!');
+        await R();
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = oldTxt || 'Enviar solicitação'; }
+      }
+    }
+
+    async function renderMeiNfsePortalBox() {
+      if (!isActiveClientMei()) return '';
+      const list = await meiLoadRequests(V.cid);
+      const historyHtml = list.length
+        ? tbl(
+            ['Data / Hora', 'Tomador', 'Serviço', 'Valor', 'Status', 'PDF'],
+            list.map(x => {
+              const stHtml = x.status === 'Emitida'
+                ? '<span class="st st-ok">Emitida</span>'
+                : '<span class="st st-wn">Pendente</span>';
+              const pdfAct = (x.status === 'Emitida' && (x.pdf_path || x.pdf_data_url))
+                ? `<div class="td-actions"><button type="button" class="b s" onclick="verMeiPdf('${x.id}')">Baixar / Ver PDF</button></div>`
+                : '<span class="mt">—</span>';
+              return [
+                `<span class="nw">${E(meiFmtDateTime(x.created_at))}</span>`,
+                `<div class="td-stack"><strong>${E(x.tomador_nome)}</strong><span class="td-sub mono">${E(fmtCpfCnpj(x.tomador_doc))}</span></div>`,
+                E(x.descricao),
+                F(x.valor),
+                stHtml,
+                pdfAct
+              ];
+            })
+          )
+        : `<p class="mt" style="margin:10px 0 0">Nenhuma solicitação de NFS-e enviada até o momento.</p>`;
+
+      return `
+        <div class="c mei-nfse-box">
+          <div class="mei-nfse-head">
+            <div>
+              <span class="c-title" style="margin-bottom:2px">Emissão de Nota Fiscal de Serviço (MEI)</span>
+              <span class="mt" style="margin:0">Solicite a emissão da sua NFS-e diretamente ao escritório e baixe o PDF aqui quando concluída.</span>
+            </div>
+            <button type="button" class="b" onclick="openMeiNfseModal()">Solicitar NFS-e</button>
+          </div>
+          ${historyHtml}
+        </div>`;
+    }
+
+    async function verMeiPdf(id) {
+      let req = MEI_NFSE_CACHE[id];
+      if (!req) {
+        await meiLoadRequests(null);
+        req = MEI_NFSE_CACHE[id];
+      }
+      if (!req) return err('Solicitação não encontrada.');
+      if (req.pdf_path && SB) {
+        return verA(req.pdf_path);
+      }
+      if (req.pdf_data_url) {
+        try {
+          const res = await fetch(req.pdf_data_url);
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          openUrl(url);
+          return;
+        } catch (_) {
+          openUrl(req.pdf_data_url);
+          return;
+        }
+      }
+      return err('O PDF desta NFS-e ainda não foi anexado.');
+    }
+
+    async function meiAttachPdfAndComplete(id, file) {
+      if (!file) return;
+      if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+        return err('Selecione um arquivo PDF válido (.pdf).');
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        return err('O arquivo PDF ultrapassa o limite de 10 MB.');
+      }
+
+      let req = MEI_NFSE_CACHE[id];
+      if (!req) {
+        await meiLoadRequests(null);
+        req = MEI_NFSE_CACHE[id];
+      }
+      if (!req) return err('Solicitação não encontrada.');
+
+      const nowIso = new Date().toISOString();
+      let pdfPath = null;
+      let pdfDataUrl = null;
+
+      if (SB && P?.office_id && req.client_id) {
+        const safeNm = file.name.replace(/[^A-Za-z0-9._-]/g, '_');
+        pdfPath = `${P.office_id}/${req.client_id}/mei-nfse/${crypto.randomUUID()}-${safeNm}`;
+        const { error: ue } = await SB.storage.from('documents').upload(pdfPath, file, {
+          contentType: 'application/pdf',
+          upsert: true
+        });
+        if (ue) {
+          pdfPath = null;
+          if (file.size > 1.5 * 1024 * 1024) {
+            return err('Erro ao enviar PDF para o Storage: ' + ue.message);
+          }
+        }
+      }
+
+      if (!pdfPath) {
+        pdfDataUrl = await new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(fr.result);
+          fr.onerror = () => reject(new Error('Falha ao ler o arquivo PDF.'));
+          fr.readAsDataURL(file);
+        });
+      }
+
+      const replyPayload = {
+        __cp_mei_nfse_reply: 1,
+        status: 'Emitida',
+        pdf_path: pdfPath,
+        pdf_name: file.name,
+        pdf_data_url: pdfDataUrl,
+        completed_at: nowIso
+      };
+
+      if (SB && req._source === 'supabase') {
+        const { error: updErr } = await SB.from('client_tickets').update({
+          status: 'concluido',
+          office_reply: JSON.stringify(replyPayload),
+          updated_at: nowIso
+        }).eq('id', req.id);
+        if (updErr) return err(updErr);
+      }
+
+      const updated = {
+        ...req,
+        status: 'Emitida',
+        pdf_path: pdfPath,
+        pdf_name: file.name,
+        pdf_data_url: pdfDataUrl,
+        completed_at: nowIso
+      };
+      MEI_NFSE_CACHE[id] = updated;
+      meiUpsertLocal(updated);
+      info('NFS-e marcada como Emitida e PDF anexado!');
+      await R();
+    }
+
+    function meiSendWhatsApp(id) {
+      const req = MEI_NFSE_CACHE[id];
+      if (!req) return err('Solicitação não encontrada.');
+      const cli = CL[req.client_id] || {};
+      const phone = cli.phone || req.mei_phone || '';
+      let digits = waNum(phone);
+      if (digits.length === 10 || digits.length === 11) digits = '55' + digits;
+
+      const msg = [
+        'Olá! A sua Nota Fiscal de Serviço (NFS-e) foi emitida pelo escritório.',
+        '',
+        `• Empresa MEI: ${cli.name || req.mei_name || 'Sua empresa'}`,
+        `• Tomador: ${req.tomador_nome} (${fmtCpfCnpj(req.tomador_doc)})`,
+        `• Serviço: ${req.descricao}`,
+        `• Valor: ${F(req.valor)}`,
+        '',
+        'O PDF da nota já está disponível para download no Portal do Cliente do ContaPlena.'
+      ].join('\n');
+
+      if (!digits) {
+        toast('Cliente MEI sem telefone cadastrado — escolha o contato ao abrir o WhatsApp.', 'info', 5200);
+      }
+      openUrl(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`);
+    }
+
+    async function meiQueuePg() {
+      const [{ data: clRows }, requests] = await Promise.all([
+        SB ? SB.from('clients').select('id,name,cnpj,regime,phone').order('name') : Promise.resolve({ data: [] }),
+        meiLoadRequests(null)
+      ]);
+      (clRows || []).forEach(c => { CL[c.id] = c; });
+
+      const pendCount = requests.filter(r => r.status !== 'Emitida').length;
+      const emitCount = requests.filter(r => r.status === 'Emitida').length;
+      MEI_NFSE_PENDING = pendCount;
+
+      const filtered = MEI_NFSE_FILTER === 'todas'
+        ? requests
+        : requests.filter(r => r.status !== 'Emitida');
+
+      return `
+        <div class="pg-head">
+          <div>
+            <h1>Solicitações NFS-e (MEI)</h1>
+            <p class="mt">Fila de atendimento para emissão das notas solicitadas pelos clientes MEI no Portal do Cliente.</p>
+          </div>
+          <div class="row" style="margin:0">
+            <button type="button" class="b ${MEI_NFSE_FILTER === 'pendentes' ? '' : 'o'} s" onclick="MEI_NFSE_FILTER='pendentes';R()">Pendentes (${pendCount})</button>
+            <button type="button" class="b ${MEI_NFSE_FILTER === 'todas' ? '' : 'o'} s" onclick="MEI_NFSE_FILTER='todas';R()">Todas (${requests.length})</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Pedidos pendentes</span>
+            <span class="kpi-val" style="color:${pendCount > 0 ? 'var(--or)' : 'var(--ink)'}">${pendCount}</span>
+            <span class="kpi-sub">Aguardando emissão e anexo do PDF</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">NFS-e emitidas</span>
+            <span class="kpi-val" style="color:var(--lime)">${emitCount}</span>
+            <span class="kpi-sub">Concluídas e liberadas no portal</span>
+          </div>
+        </div>
+        ${tbl(
+          ['Data / Hora', 'Cliente MEI', 'Tomador', 'Serviço', 'Valor', 'Status', 'Ações'],
+          filtered.map(x => {
+            const cli = CL[x.client_id] || {};
+            const meiNome = cli.name || x.mei_name || 'Cliente MEI';
+            const meiCnpj = cli.cnpj || x.mei_cnpj || '';
+            const meiPhone = cli.phone || x.mei_phone || '';
+            const stHtml = x.status === 'Emitida'
+              ? '<span class="st st-ok">Emitida</span>'
+              : '<span class="st st-wn">Pendente</span>';
+            const attachBtn = x.status !== 'Emitida'
+              ? `<label class="b s">Anexar PDF e Concluir<input type="file" hidden accept=".pdf,application/pdf" onchange="meiAttachPdfAndComplete('${x.id}',this.files[0]);this.value=''"></label>`
+              : `<button type="button" class="b o s" onclick="verMeiPdf('${x.id}')">Ver PDF</button>`;
+            const waBtn = `<button type="button" class="b o s" onclick="meiSendWhatsApp('${x.id}')">Enviar no WhatsApp</button>`;
+            return [
+              `<span class="nw">${E(meiFmtDateTime(x.created_at))}</span>`,
+              `<div class="td-stack"><strong>${E(meiNome)}</strong>${meiCnpj ? `<span class="td-sub mono">${E(mkC(meiCnpj))}</span>` : ''}${meiPhone ? `<span class="td-sub">${E(meiPhone)}</span>` : ''}</div>`,
+              `<div class="td-stack"><strong>${E(x.tomador_nome)}</strong><span class="td-sub mono">${E(fmtCpfCnpj(x.tomador_doc))}</span></div>`,
+              E(x.descricao),
+              F(x.valor),
+              stHtml,
+              `<div class="td-actions">${attachBtn}${waBtn}</div>`
+            ];
+          })
+        )}`;
+    }
+
+    /* =========================================================
+       19. INICIALIZAÇÃO
        ========================================================= */
     boot();
   </script>
